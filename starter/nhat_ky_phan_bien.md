@@ -25,15 +25,15 @@ Với `log_size=3`, ba dòng ban đầu theo thứ tự là `DEN HV2001`, `VAO H
 
 Dùng `timeit`, lấy trung vị của 5 lần đo độc lập, mỗi lần gọi hàm đúng một lần. Mỗi lần đo đều tạo lại phòng trong `setup` vì thao tác chuyển làm rỗng hàng chờ. Thời gian tạo dữ liệu được loại khỏi phép đo. Mã thí sinh lặp sau 10.000 lượt để giữ định dạng HV và 4 chữ số.
 
-Tỉ lệ bằng thời gian của dòng hiện tại chia cho thời gian ở dòng ngay trước. Tất cả số đo bên dưới được chạy trên cùng máy kiểm thử với Python 3.12.16, Linux.
+Tỉ lệ bằng thời gian của dòng hiện tại chia cho thời gian ở dòng ngay trước. Hai phiên bản được đo trên máy cá nhân với Python 3.15.2, Windows.
 
 | n | Bản AI (ms) | Tỉ lệ | Bản đã sửa (ms) | Tỉ lệ |
 |---:|---:|---:|---:|---:|
-| 25.000 | 30,740 | — | 0,910 | — |
-| 50.000 | 122,663 | 3,99× | 1,790 | 1,97× |
-| 100.000 | 497,370 | 4,05× | 3,529 | 1,97× |
+| 25.000 | 30,147 | — | 0,672 | — |
+| 50.000 | 121,388 | 4,03× | 1,669 | 2,48× |
+| 100.000 | 486,784 | 4,01× | 3,181 | 1,91× |
 
-Khi n tăng gấp 4, thời gian bản AI tăng 16,18 lần, bản sửa tăng 3,88 lần.
+Khi n tăng gấp 4, thời gian bản AI bằng 16,15 lần và thời gian bản sửa bằng 4,74 lần mức ban đầu.
 
 Mỗi lần lấy phần tử đầu list, các phần tử còn lại phải dịch lên. Lấy hết n người phải dịch tổng cộng `(n - 1) + ... + 1 + 0 = n(n - 1)/2` tham chiếu, nên tốn O(n²). Với deque, mỗi `popleft()` tốn O(1). Mỗi lần thêm vào cuối list kết quả tốn O(1) khấu hao. Cả lượt chuyển tốn O(n) thời gian và O(n) bộ nhớ cho kết quả.
 
